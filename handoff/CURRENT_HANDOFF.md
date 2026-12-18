@@ -1,13 +1,13 @@
 # 当前交接 · Multi-Agent Lifecycle
 
-- Completed: 核对共享安装与旧项目接手兼容性。用户随后明确仅需项目层解耦，今后安装、删除和重新导入由用户处理。
-- Risks: 共享安装已经切换，勿重复导入；其他客户端尚未验证运行时加载。旧版和注册信息在本机私有备份目录（路径不写入仓库），不要上传或自动恢复。暂无 Git 基线。
+- Completed: 核对共享安装与旧项目接手兼容性。用户随后明确仅需项目层解耦，今后安装、删除和重新导入由用户处理。已初始化 Git，完成首次提交并推送到公开仓库 `multi-agent-lifecycle`。
+- Risks: 共享安装已经切换，勿重复导入；其他客户端尚未验证运行时加载。旧版和注册信息已备份到本机私有目录（路径不写入仓库），不要上传或自动恢复。仓库现已公开，提交前仍须检查敏感信息。
 - Next: 仅在独立开发项目中按[路线图](../docs/ROADMAP.md)完善合成回归测试。业务项目接手不需要预装 Skill。
-- Base revision: N/A
-- Commits created: none
-- Final HEAD: N/A
-- Working tree: N/A
-- Remote push performed: NO
+- Base revision: a6ffcd91a977cdfab7ffd92f8a801e9d248d041e
+- Commits created: a6ffcd9（初始提交）；文档同步提交紧随其后
+- Final HEAD: SELF
+- Working tree: CLEAN
+- Remote push performed: YES
 - Deployment performed: NO
 
 ## Verification
