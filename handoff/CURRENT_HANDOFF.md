@@ -1,21 +1,21 @@
 # 当前交接 · Vibe Steward
 
-- Completed: 统一仓库、项目目录、Skill 标识和共享注册为 `vibe-steward`；同步双语首页、[产品定位](../docs/PRODUCT_GOALS.md)、[看板调研](../docs/BOARD_RESEARCH.md)和[路线图](../docs/ROADMAP.md)。脚本逻辑不变。
-- Risks: Codex 新进程已识别新标识，其他客户端可能需要刷新。未修改业务仓库。共享安装由用户管理，回退前核对本机私有备份与现有分配，不提交备份或覆盖后续注册。
-- Next: 按路线图第一阶段验证五种合成交接场景；图形化应用暂缓。
-- Base revision: d7f10095233e307427d8347d866fe6d8f671830f
+- Completed: 确认[引导式工作流](../docs/DECISIONS.md)为产品方向，同步产品定义、架构、路线图及候选方案。只改项目文档，不改变 Skill 行为。
+- Risks: 不把模型推荐当授权，不把未经实测的价格、排名或容量阈值当事实。共享安装仍由用户管理，迁移与恢复信息见[上轮交接](../docs/history/2026-12-18-rename-handoff.md)。
+- Next: 获开发授权后，按[路线图](../docs/ROADMAP.md)第一阶段核对五种合成交接场景。第二阶段再演练能力建议、换会话与 Git 引导，不先做自动调度或看板。
+- Base revision: 3c06bd0825a3ea54f882d60233190ebd053d6355
 - Commits created: SELF
 - Final HEAD: SELF
 - Working tree: CLEAN
 - Remote push performed: NO
 - Deployment performed: NO
 
-本记录以本地提交为准。提交之后的推送结果以远端 `main` 的提交号为准。
+本记录以本地提交为准。提交后的推送结果以远端 `main` 的提交号为准。
 
 ## Verification
 - Status: PASSED
-- Scope: Skill 改名、共享安装、客户端发现和文档结构
-- Environment: 本地项目、共享目录、Codex 新进程和 GitHub
-- Method: 检查 Skill 格式、文件内容、注册与符号链接、技能列表、文档链接及远端仓库身份。
-- Result: 13 个文件一致，6 项分配与 5 个链接迁移，Codex 仅发现启用的新标识，仓库 ID 不变。
-- Limitations: 未逐一启动其他客户端；没有执行产品功能回归或部署。
+- Scope: 规划与现有 Skill 模块职责的边界
+- Environment: 开发仓库文档
+- Method: 人工对照扩展规则与现有模块，核对已确认方向和待验证实现。
+- Result: 分开记录能力分级与操作风险，区分授权写入和只读交接，客户端信号保留为候选方案。
+- Limitations: 未运行模型对比或真实用户演练，未实现新工作流。
