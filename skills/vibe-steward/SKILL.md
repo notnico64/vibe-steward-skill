@@ -1,9 +1,9 @@
 ---
-name: multi-agent-lifecycle
+name: vibe-steward
 description: Initialize or maintain project memory, resume work across agents and models, verify handoff evidence, or archive stale project records. Prioritize sequential handoffs, including Git checkpoints and deployed client/server projects.
 ---
 
-# Multi-Agent Lifecycle
+# Vibe Steward
 
 Use the smallest workflow that fits. For a question or isolated fix, follow the repository's required checks and read only relevant material. Skip scaffolding, coordination files and unrelated audits. A handoff is a transfer of work, not every conversational turn.
 

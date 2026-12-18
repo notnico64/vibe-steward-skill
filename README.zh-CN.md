@@ -1,26 +1,32 @@
-# Multi-Agent Lifecycle
+# Vibe Steward
 
 [English README](README.md)
 
-**换个对话继续写代码，不用从头讲一遍项目。**
+**用 AI 做出第一版之后，也能把软件长期维护下去。**
 
-Multi-Agent Lifecycle 是一个给编程 Agent 用的 Skill。它把接手项目需要的信息写成 Markdown，和代码放在一起。无论是中途换模型、隔几周再回来，还是把工作交给同事，接手的人都可以直接看仓库，不用翻聊天记录。
+Vibe Steward 是一个专门为非程序员设计的、以长期维护为目标的 Vibe Coding Agent 工作流 Skill。你决定产品该做什么，AI 负责记录改了什么、验证了什么，以及还有哪些事需要你决定。
 
-这里的「多 Agent」通常指**先后接手**。这个 Skill 帮助 Agent 写清楚交接内容，再对照代码核实。它不会启动或调度其他 Agent。
+## 「现在可以让家里人用了吗？」
 
-## 一份交接能告诉你什么？
+你让 AI 给家庭相册加了上传功能。一周后，你换了个 AI 工具。不用翻上次的聊天记录，可以请它核对项目后，先给个简短的答复。比如：
 
-周一打开项目，看到上周只留了一句「CSV 导出已修复」。现在能发版了吗？换成下面这几行，就容易判断多了：
-
-> **改了什么：** 导出 CSV 时，含逗号的字段现在会用双引号包起来。
+> **还不行。** 在测试电脑上成功上传过一张照片。手机端还没试过，家里人打开的网站也还是旧版。
 >
-> **验证过什么：** 本地 12 个导出测试全部通过，包括新增的 `Paris, France` 用例。
->
-> **还有什么不确定：** 没测过字段里带换行的情况。尚未部署。
->
-> **下一步：** 发版前，用一条分成两行的地址做测试，确认导出再读回后内容不变。
+> **下一步：** 用手机在测试网站上传一张照片，看看它有没有出现在正确的相册里。确认后，再决定要不要更新正式网站。
 
-完整的交接还会记录 Git 版本和未提交的文件，方便你核对手头的代码和交接时是否一致。
+**现在能用：** Skill 引导 AI 把交接记录以 Markdown 文档的形式和代码放在一起。下一位 AI 接手时，对照代码和版本记录核实。换工具或隔几个月再回来，也不用移交聊天记录。
+
+**正在设计：** 由你选择汇报详略、比较方案的成本和风险、了解哪些操作需要确认以及出错后怎么恢复。我们也在评估用可选看板展示进度和待决定事项，目前还没有图形界面或内置聊天。
+
+## 和其他工作流有什么不同？
+
+| 工作流 | 最关注的问题 |
+| --- | --- |
+| [Planning with Files](https://github.com/OthmanAdi/planning-with-files) | 任务做到哪了？之前发现了什么？ |
+| [Superpowers](https://github.com/obra/superpowers) | 怎么设计、开发、测试和审查这次改动？ |
+| **Vibe Steward** | 用户现在能用什么？还有什么没核实？哪些事要我决定？ |
+
+三者都会留下计划或记录。Vibe Steward 关注的是：即使换了几轮 AI，负责产品的人也能看懂项目现状，继续做决定。详见[功能定义与三方对比](docs/PRODUCT_GOALS.md)和[看板工具调研](docs/BOARD_RESEARCH.md)。
 
 ## 项目里怎么用？
 
@@ -37,11 +43,11 @@ Multi-Agent Lifecycle 是一个给编程 Agent 用的 Skill。它把接手项目
 
 ## 试一试
 
-如果你的客户端支持 Skill，导入 [Skill 目录](skills/multi-agent-lifecycle/) 即可，不用导入整个仓库。也可以直接阅读[使用说明](skills/multi-agent-lifecycle/SKILL.md)。
+如果你的客户端支持 Skill，只需导入 [Skill 目录](skills/vibe-steward/)。在客户端里查找 **Vibe Steward**（`vibe-steward`）。也可以直接阅读[使用说明](skills/vibe-steward/SKILL.md)。
 
 启用 Skill 后，在一次工作结束时试着说：
 
-> 用 Multi-Agent Lifecycle 给没看过这段对话的人写一份交接。说清楚测了什么、还有哪些不确定的地方，以及接手后第一件该做的事。
+> 用 Vibe Steward 给没看过这段对话的人写一份交接。说清楚测了什么、还有哪些不确定的地方，以及接手后第一件该做的事。
 
 然后在同一个仓库里新开一个对话：
 
@@ -54,6 +60,6 @@ Multi-Agent Lifecycle 是一个给编程 Agent 用的 Skill。它把接手项目
 用 Python 3.9+ 在仓库根目录运行以下只读命令，可以检查本仓库的文档：
 
 ```bash
-python3 skills/multi-agent-lifecycle/scripts/check_memory.py . --profile standard --roadmap --links --strict
-python3 skills/multi-agent-lifecycle/scripts/check_handoff.py . --strict
+python3 skills/vibe-steward/scripts/check_memory.py . --profile standard --roadmap --links --strict
+python3 skills/vibe-steward/scripts/check_handoff.py . --strict
 ```

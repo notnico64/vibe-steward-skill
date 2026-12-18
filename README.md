@@ -1,26 +1,32 @@
-# Multi-Agent Lifecycle
+# Vibe Steward
 
 [中文版 README](README.zh-CN.md)
 
-**Pick up a coding project in a fresh chat without retelling its history.**
+**Keep your app going long after the first demo.**
 
-Multi-Agent Lifecycle is a skill for coding agents that keeps project context in plain Markdown alongside your code. You can switch models, come back weeks later, or hand the work to a teammate. The next reader needs the repository, not your chat history.
+Vibe Steward is a vibe coding workflow skill for people who want to build and maintain software with AI without becoming programmers. You decide what the product should do. Your coding agent keeps a record of what changed, what it checked, and what still needs your attention.
 
-“Multi-agent” here usually means **one agent at a time**. The skill helps agents leave useful notes and check them against the code. It doesn't launch or schedule agents.
+## “Can my family use this yet?”
 
-## What a handoff looks like
+You asked an agent to add photo uploads to a family album. A week later you open a different AI tool. Instead of digging through old chats, ask it to check the project and give you the short version. A useful answer might be:
 
-Imagine you open a project on Monday and find a note that says “CSV export fixed.” Would you ship it? Here's what a more useful note might say:
-
-> **Changed:** CSV export now quotes fields that contain commas.
+> **Not yet.** Uploading one photo worked on the test computer. Nobody has tried it on a phone, and the family website still runs the old version.
 >
-> **Verified:** All 12 local export tests passed, including the new `Paris, France` case.
->
-> **Still open:** No test covers a line break inside a field. Nothing has been deployed.
->
-> **Next:** Add a round-trip test with a two-line address before releasing.
+> **Next:** Try uploading a photo from your phone on the test site. Check that it appears in the right album. We can decide whether to update the family site after that.
 
-Now you know where to start. The full handoff also records the Git revision and any uncommitted files, so you can check whether the note still matches your checkout.
+**Available today:** The skill guides agents through handoffs using plain Markdown files kept with your project. It asks the next agent to check the notes against the code and version history. You can switch tools or return months later without handing over a chat transcript.
+
+**In design:** Choose how much detail you want, compare options by cost and risk, and see what needs your approval or a recovery plan. We're exploring an optional visual board for progress and decisions. There is no dashboard or built-in chat today.
+
+## How it compares
+
+| Workflow | The question it focuses on |
+| --- | --- |
+| [Planning with Files](https://github.com/OthmanAdi/planning-with-files) | Where did the task stop, and what did we learn? |
+| [Superpowers](https://github.com/obra/superpowers) | How do we design, build, test, and review the change? |
+| **Vibe Steward** | What can people actually use, what is still uncertain, and what do I need to decide? |
+
+All three use written plans or records. Vibe Steward focuses on the person responsible for the product across many changes of agent. See the [product definition and comparison](docs/PRODUCT_GOALS.md) and [board research](docs/BOARD_RESEARCH.md) (both in Chinese).
 
 ## How it works
 
@@ -37,11 +43,11 @@ At each transfer, the agent rewrites the handoff for the next reader. Older inve
 
 ## Try it
 
-The [skill folder](skills/multi-agent-lifecycle/) contains everything the agent needs. If your client supports skills, import that folder rather than the whole repository. You can also read the [instructions](skills/multi-agent-lifecycle/SKILL.md) directly.
+If your coding tool supports skills, import just the [skill folder](skills/vibe-steward/). Look for **Vibe Steward** (`vibe-steward`). You can also read the [instructions](skills/vibe-steward/SKILL.md) directly.
 
 With the skill available, try this at the end of a session:
 
-> Use Multi-Agent Lifecycle to write a handoff for someone who hasn't seen this chat. Include what you tested, what remains uncertain, and the first thing to do next.
+> Use Vibe Steward to write a handoff for someone who hasn't seen this chat. Include what you tested, what remains uncertain, and the first thing to do next.
 
 Then open a fresh chat in the same repository:
 
@@ -54,6 +60,6 @@ The Python checkers are in early development. They can flag broken links, missin
 To check this repository's own notes, run these read-only commands from the root with Python 3.9+:
 
 ```bash
-python3 skills/multi-agent-lifecycle/scripts/check_memory.py . --profile standard --roadmap --links --strict
-python3 skills/multi-agent-lifecycle/scripts/check_handoff.py . --strict
+python3 skills/vibe-steward/scripts/check_memory.py . --profile standard --roadmap --links --strict
+python3 skills/vibe-steward/scripts/check_handoff.py . --strict
 ```

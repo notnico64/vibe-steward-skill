@@ -1,19 +1,21 @@
-# 当前交接 · Multi-Agent Lifecycle
+# 当前交接 · Vibe Steward
 
-- Completed: 核对共享安装与旧项目接手兼容性。用户随后明确仅需项目层解耦，今后安装、删除和重新导入由用户处理。已初始化 Git，完成首次提交并推送到公开仓库 `multi-agent-lifecycle`。
-- Risks: 共享安装已经切换，勿重复导入；其他客户端尚未验证运行时加载。旧版和注册信息已备份到本机私有目录（路径不写入仓库），不要上传或自动恢复。仓库现已公开，提交前仍须检查敏感信息。
-- Next: 仅在独立开发项目中按[路线图](../docs/ROADMAP.md)完善合成回归测试。业务项目接手不需要预装 Skill。
-- Base revision: a6ffcd91a977cdfab7ffd92f8a801e9d248d041e
-- Commits created: a6ffcd9（初始提交）；文档同步提交紧随其后
+- Completed: 统一仓库、项目目录、Skill 标识和共享注册为 `vibe-steward`；同步双语首页、[产品定位](../docs/PRODUCT_GOALS.md)、[看板调研](../docs/BOARD_RESEARCH.md)和[路线图](../docs/ROADMAP.md)。脚本逻辑不变。
+- Risks: Codex 新进程已识别新标识，其他客户端可能需要刷新。未修改业务仓库。共享安装由用户管理，回退前核对本机私有备份与现有分配，不提交备份或覆盖后续注册。
+- Next: 按路线图第一阶段验证五种合成交接场景；图形化应用暂缓。
+- Base revision: d7f10095233e307427d8347d866fe6d8f671830f
+- Commits created: SELF
 - Final HEAD: SELF
 - Working tree: CLEAN
-- Remote push performed: YES
+- Remote push performed: NO
 - Deployment performed: NO
+
+本记录以本地提交为准。提交之后的推送结果以远端 `main` 的提交号为准。
 
 ## Verification
 - Status: PASSED
-- Scope: 模板兼容、共享文件一致性与 Codex 发现
-- Environment: 本机 Python、临时合成项目、Codex 本地进程
-- Method: 检查四种模板、旧散文与结构化交接；比对安装清单、链接及注册分配；在两个目录查询 skills/list。
-- Result: 四种模板检查通过，旧交接触发人工复核，新结构化样例通过；两个目录均只发现一个启用的新标识。
-- Limitations: 不代表其他客户端已刷新，也不代表完整 Git 验收。注册记录只在本机保存。
+- Scope: Skill 改名、共享安装、客户端发现和文档结构
+- Environment: 本地项目、共享目录、Codex 新进程和 GitHub
+- Method: 检查 Skill 格式、文件内容、注册与符号链接、技能列表、文档链接及远端仓库身份。
+- Result: 13 个文件一致，6 项分配与 5 个链接迁移，Codex 仅发现启用的新标识，仓库 ID 不变。
+- Limitations: 未逐一启动其他客户端；没有执行产品功能回归或部署。
