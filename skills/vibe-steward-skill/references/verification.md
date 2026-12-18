@@ -19,12 +19,16 @@ line is enough. Omit the long form below in that case.
 
 ```markdown
 - Completed: Adjusted a label.
+- Scope: Wording only; the proposed layout change is still undecided.
 - Verification: Checked the rendered label locally; other platforms not tested.
 - Risks: None known.
 - Next: None.
 - Remote push performed: NO
 - Deployment performed: NO
 ```
+
+Manually compare the scope with the user's actual constraints. A passing
+checker cannot tell whether a restriction was omitted or a proposal approved.
 
 In Git projects add `Base revision`, `Final HEAD` and `Working tree` (`CLEAN`
 or `DIRTY`). Use commit hashes, not branch names. Use `N/A` before the first

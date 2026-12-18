@@ -25,8 +25,8 @@ When a live server may contain the newest code:
 1. Inventory application files and runtime config locations read-only.
 2. Exclude secrets, private keys, tokens, sessions, generated state, databases, logs, caches, and host-specific sensitive material.
 3. Compare local and runtime application source by diff/hash.
-4. Import only appropriate non-secret source/config templates.
-5. Establish a baseline commit.
+4. With import approval, include only appropriate non-secret source/config templates.
+5. Propose a baseline checkpoint. Commit only with explicit authorization.
 6. Record the deployed revision or mark it `UNKNOWN` until verified.
 7. From then on, prefer repo -> test -> review -> deploy rather than editing production in place.
 
@@ -62,7 +62,7 @@ A safe default is:
 
 1. Modify application in the repo.
 2. Run local/unit/protocol tests.
-3. Review the diff and create a logical local commit for the deployable change.
+3. Review the diff and identify a deployable revision. If a new commit is needed, obtain permission first.
 4. Ensure the deployment source is a clean, committed revision unless an explicit emergency exception was approved.
 5. Produce a deployment plan/dry run.
 6. Check whether deployment/service/infrastructure approval is required.

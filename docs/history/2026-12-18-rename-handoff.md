@@ -1,6 +1,6 @@
 # 历史交接 · Vibe Steward 更名（3c06bd0）
 
-- Completed: 统一仓库、项目目录、Skill 标识和共享注册为 `vibe-steward`；同步双语首页、[产品定位](../PRODUCT_GOALS.md)、[看板调研](../BOARD_RESEARCH.md)和[路线图](../ROADMAP.md)。脚本逻辑不变。
+- Completed: 统一仓库、项目目录、Skill 标识和共享注册为 `vibe-steward`；同步双语首页、[产品定位](../PRODUCT_GOALS.md)、当时的看板调研（见该提交的 `docs/BOARD_RESEARCH.md`）和[路线图](../ROADMAP.md)。脚本逻辑不变。
 - Risks: Codex 新进程已识别新标识，其他客户端可能需要刷新。未修改业务仓库。共享安装由用户管理，回退前核对本机私有备份与现有分配，不提交备份或覆盖后续注册。
 - Next: 按路线图第一阶段验证五种合成交接场景；图形化应用暂缓。
 - Base revision: d7f10095233e307427d8347d866fe6d8f671830f

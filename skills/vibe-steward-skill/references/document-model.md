@@ -16,6 +16,32 @@ without overwriting local conventions. Replace placeholders with evidence,
 label unknowns, remove stale scope claims and avoid changing application code.
 Do not manufacture history for a new project.
 
+## Layered project memory
+
+These are reading roles, not required directories. Reuse existing names and
+indexes. A small project may need only sections in its existing files.
+
+| Role | What belongs here | When to read |
+|---|---|---|
+| Entry | Current state and latest handoff: what is true, what is unsafe or unknown, what to do next | At entry with applicable project rules |
+| Direction | Goals, constraints, decisions, plans and proposals, each retaining its own authority | Consult the relevant section when choosing scope or resolving a conflict |
+| Live detail | A reusable analysis, procedure, acceptance plan or comparison with sources and limitations | Follow a focused link when doing that work or checking the basis of a claim |
+| History | Superseded versions and earlier evidence with date, scope and replacement pointer | Trace a past choice or investigate a discrepancy, not to authorize new work |
+
+Give each fact or decision one authoritative home. A topic explains it or
+supplies evidence; it cannot approve a proposal, replace a binding constraint
+or prove a test ran. Label planned checks separately from observed results.
+Use a short summary and a relative link from the relevant parent, for example
+`[Restore drill: verify the backup before changing formats](recovery/drill.md)`.
+Only add a link when the target exists. A topic may serve several tasks; link
+to it rather than creating a parallel record for each.
+
+An optional index or database can locate project records by topic, status,
+source section and revision. Retrieve a small matching passage and check its
+current source before relying on it. A cache is not an independent decision
+record. Keep durable work portable without the index; never require message
+history, an extra model call or a database to resume a project.
+
 ## Proposal lifecycle
 
 Keep stable proposal and decision IDs. Use `PROPOSED`, `NEEDS_RESEARCH`,
@@ -127,6 +153,10 @@ What problem required a durable decision?
 ### Decision
 What was chosen?
 
+### Basis (when material)
+Which constraint or comparison ruled out an alternative? Link to the reusable
+detail and identify what would justify revisiting this choice.
+
 ### Consequences
 What does this enable or constrain?
 
@@ -139,49 +169,24 @@ Only when relevant.
 
 ## 4. Handoff template
 
+Use the short form for routine work. Preserve explicit user limits in plain
+language even if the checker cannot detect their omission.
+
 ```markdown
 # Current Handoff
 
-## Task just completed
-
-## What changed
-
-## Files changed
-
-## Important implementation details
-
-## Tests/build performed
-
-## Current working state
-
-## Known problems
-
-## What was intentionally not changed
-
-## Recommended next task
-
-## Related change proposals
-
-## Things the next agent must not assume
-
-## Git checkpoint
-- Base revision: <revision or N/A>
-- Commits created:
-  - <hash> <subject>
-- Final HEAD: <revision or N/A>
-- Working tree: CLEAN | DIRTY | N/A
-- If DIRTY, reason: N/A or ...
-- Uncommitted files if DIRTY: N/A or ...
-- Remote push performed: YES | NO | N/A
-
-## Deployment state
-- Deployment performed: YES | NO
-- Target/environment: N/A or ...
-- Deployed revision: N/A | UNKNOWN | <revision>
-- Runtime verification: N/A or ...
+- Completed: What actually changed.
+- Scope: Confirmed choices, exclusions and open questions.
+- Verification: What was checked, where, and what remains unverified.
+- Risks: Relevant limits and recovery gaps.
+- Next: First check and when to stop.
+- Remote push performed: NO
+- Deployment performed: NO
 ```
 
-Normal Git handoffs should be `CLEAN`. A dirty handoff is an exception and must explain why the changes were intentionally not committed or why committing was unsafe. Do not infer push or deployment from the existence of a local commit.
+Replace the example values with observed facts. Follow the verification guide
+for Git fields, deployments and significant tests. A `DIRTY` handoff is valid
+with a reason and exact outstanding files. Never commit to satisfy a template.
 
 ## 5. Server/deployment fields
 

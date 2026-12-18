@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Use Git as the durable boundary between sequential agents. The normal handoff state is a tested logical checkpoint with a clean working tree.
+Use Git to identify the baseline and distinguish saved work from changes visible only in the current checkout. A code checkpoint does not back up user data, ignored files or a running service.
 
 ## Default rule
 
@@ -10,14 +10,14 @@ When a task makes completed changes in a Git repository:
 
 1. Run relevant tests/checks.
 2. Review the diff and verify no secrets are being committed.
-3. Commit the completed logical change before handoff.
+3. Stage and commit only the reviewed scope with explicit authorization for this task. Check existing staged work first. If ownership or permission is unclear, leave it untouched and explain what remains local.
 4. Record base revision, created commit(s), final HEAD, working-tree state, push state, and deployment state in `handoff/CURRENT_HANDOFF.md`.
 
-The user does not need to separately ask for a local commit at every handoff.
+Do not initialize a repository or change Git state merely to prepare a handoff. Neither a template nor a prior session grants permission. If older project instructions assume automatic commits, flag the conflict before any Git write.
 
 ## Commit granularity
 
-Prefer commits that are individually understandable, testable, and reversible. Do not create a commit for every trivial edit. During long or risky work, create intermediate checkpoint commits at stable milestones, especially before:
+Prefer commits that are individually understandable, testable, and reversible. Suggest a checkpoint at stable milestones, especially before:
 
 - a large refactor;
 - a dependency/toolchain upgrade;
@@ -26,17 +26,11 @@ Prefer commits that are individually understandable, testable, and reversible. D
 - destructive file moves/deletions;
 - switching to a materially different task.
 
-## Dirty handoff exceptions
+## Uncommitted work
 
-Leave completed work uncommitted only when:
+Report the actual working tree, even after a permitted commit. For `DIRTY`, record:
 
-- the user explicitly says not to commit;
-- the work is intentionally incomplete and a commit would falsely imply a completed checkpoint;
-- repository conditions make committing unsafe, such as unresolved conflicts or unexplained pre-existing changes.
-
-In that case, mark the handoff `DIRTY` and record:
-
-- why no commit was created;
+- why changes remain (including missing commit permission);
 - the base revision;
 - changed/untracked files;
 - tests already run;
@@ -47,8 +41,8 @@ Do not silently mix the current task with unexplained pre-existing dirty changes
 
 ## Commit, push, deploy are separate
 
-- **Commit**: local durable checkpoint. Normally expected for completed work.
-- **Push**: mutation of a remote repository. Do not do it merely because a commit exists; require the current workflow or user instruction to authorize it.
+- **Commit**: authorized local code checkpoint, not a remote backup.
+- **Push**: mutation of a remote repository. Require separate explicit authorization for the target and scope.
 - **Deploy**: mutation of a runtime/production environment. Follow deployment/change gates independently of Git push.
 
 A commit never implies authorization to push or deploy.

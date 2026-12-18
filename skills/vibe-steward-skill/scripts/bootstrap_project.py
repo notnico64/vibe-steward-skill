@@ -22,7 +22,7 @@ BASE_FILES: Dict[str, str] = {
 ## Project status
 Read `docs/CURRENT_STATE.md` before making changes. Do not rely on prior chat history.
 
-## Documentation priority
+## Documentation priority (not a reading checklist)
 1. Current explicit user instruction
 2. `AGENTS.md`
 3. `docs/CURRENT_STATE.md`
@@ -37,31 +37,31 @@ Read `docs/CURRENT_STATE.md` before making changes. Do not rely on prior chat hi
 - Inspect `git status` and recent commits when Git is available.
 - If the tree is already dirty, determine whether `handoff/CURRENT_HANDOFF.md` explains those changes before editing; do not silently absorb or overwrite unexplained work.
 - Read `docs/CURRENT_STATE.md` and `handoff/CURRENT_HANDOFF.md`.
-- Read only stable docs relevant to the task.
+- Follow only task-relevant sections and links. Retrieve the underlying work instead of guessing details from a summary. Do not load all topics or history by default.
 - Treat proposals as suggestions, not approved requirements.
 - Surface material conflicts between docs, code, and runtime evidence.
 
-## Finish every work session
+## Finish work and transfer when requested
 - Run relevant tests/build/checks.
 - Review the diff, including a secret-leak check where relevant.
-- In a Git repository, commit completed modifications before handoff. Treat handoff as a local Git checkpoint; the user does not need to separately request a commit.
-- Use logical/reviewable commits, not one commit per trivial edit. For long or risky work, create intermediate checkpoint commits at stable milestones.
-- Leave completed work uncommitted only if the user explicitly forbids commits, work is intentionally incomplete, or repository conditions make committing unsafe. Mark such a handoff `DIRTY` and document the reason and changed files.
+- For advice or read-only work, answer in chat without changing files. Explain what works, what is unverified and what to do next in the user's language.
+- Before updating records, confirm the task permits it. At a changed decision, completed investigation or verified fix, check for reusable results and scope limits.
 - Update current state only if project facts changed.
 - Record durable decisions only when a decision was actually made.
 - Add meaningful future suggestions to `docs/CHANGE_PROPOSALS.md`.
-- One integration owner rewrites `handoff/CURRENT_HANDOFF.md` for the next agent. Keep only the latest relay.
-- Include a verification result and its limits. At transfer run the available workflow's `scripts/check_handoff.py` or verify the evidence and Git state manually.
-- At phase changes or handoff, move superseded evidence to `docs/history/` and repair links. Preserve open risks, constraints and recovery facts. Check active document sizes and stale headings with the handoff skill's `scripts/check_memory.py` when available, or review manually.
+- At transfer, one owner updates and reads back `handoff/CURRENT_HANDOFF.md` if permitted. Preserve confirmed scope, exclusions, verification limits and the first check for a new session. If unsaved, say so and provide a copyable restart request instead.
+- Check a saved relay with the available workflow's `scripts/check_handoff.py` or verify evidence and Git state manually. A format check cannot establish completeness.
+- Keep current risks, constraints, verification limits and recovery pointers visible. Link to reusable detail from the relevant summary. Use existing sections before adding topic files.
+- When authorized, preserve hard-to-repeat results by topic, not chat logs. Keep the useful comparison, example or test steps and why the choice might change. Update only changed details; skip routine discussion notes.
+- At phase changes or handoff, move superseded evidence to `docs/history/` and repair links. Use `scripts/check_memory.py` when available or review manually. Size prompts review, never automatic truncation or archival.
 - Keep project-specific rules here. Shared workflow modules stay generic and model-independent.
 - A local commit does not authorize `git push` or deployment; those are separate actions.
 
 ## Git checkpoint policy
-- Normal completed handoff: tested logical commit(s) + clean working tree.
-- Long/risky task: create intermediate checkpoint commits before major refactors, protocol/schema changes, dependency upgrades, deployment, destructive moves/deletes, or switching to a materially different task.
-- Dirty handoff: exception only; record base revision, reason, changed files, tests, and what the next agent must preserve.
+- Inspect Git read-only by default. Repository initialization, local commits, pushes and deployment each require explicit authorization for the current task. Neither a handoff nor this template grants it.
+- Suggest a code checkpoint before risky changes. It cannot restore user data. For an authorized commit review the staged files and include only the approved changes.
+- Dirty handoff: record base revision, reason, exact changed files, tests, and what the next agent must preserve.
 - Never commit secrets or mutable runtime state just to make the tree clean.
-- Do not push unless the current workflow or user instruction authorizes remote mutation.
 
 ## Project-specific protected areas
 TODO: List files, services, deployment targets, host infrastructure, or data that require explicit approval before modification.
@@ -100,58 +100,23 @@ No proposals recorded yet.
 """,
     "handoff/CURRENT_HANDOFF.md": """# Current Handoff
 
-## Task just completed
-Initial project-memory scaffold created.
-
-## What changed
-Created project handoff documentation structure.
-
-## Files changed
-See repository status.
-
-## Important implementation details
-Templates still contain TODO placeholders and must be reconciled with project facts.
+- Completed: Created the initial handoff template only.
+- Scope: No implementation or release is authorized by this template.
+- Risks: Project facts and user constraints still need verification.
+- Next: Check the current files and confirm what is in and out of scope before editing.
+- Remote push performed: NO
+- Deployment performed: NO
 
 ## Verification
 - Status: NOT_RUN
-- Limitations: Scaffold only; replace with the actual verification before handoff.
+- Limitations: Scaffold only. Replace this record with actual results before transfer.
 
-## Current working state
-TODO. After the scaffold is reconciled with real project facts, create a logical local checkpoint commit before handing off unless a documented exception applies.
-
-## Known problems
-TODO
-
-## What was intentionally not changed
-Business code and runtime behavior.
-
-## Recommended next task
-Audit the repository and replace placeholders with verified project facts.
-
-## Related change proposals
-None.
-
-## Things the next agent must not assume
-Do not treat template placeholders as project truth.
-
-## Git checkpoint
-- Base revision: TODO / N/A
-- Commits created: TODO / none
-- Final HEAD: TODO / N/A
-- Working tree: CLEAN | DIRTY | N/A
-- If DIRTY, reason: N/A / TODO
-- Uncommitted files if DIRTY: N/A / TODO
-- Remote push performed: NO | YES | N/A
-
-## Deployment state
-- Deployment performed: NO
-- Target/environment: N/A
-- Deployed revision: N/A
-- Runtime verification: N/A
+## Before transfer
+For Git projects add `Base revision`, `Final HEAD` and `Working tree`. For `DIRTY`, add `If DIRTY, reason` and an `Uncommitted file` line per path. Do not commit just to prepare a handoff.
 """,
     "docs/history/README.md": """# Historical Reference
 
-Put earlier-stage investigations or superseded scope documents here when they remain useful as evidence.
+Keep superseded material here as dated evidence. Point to its replacement. Keep still-applicable research with the relevant live topic.
 
 Historical material does not define current project scope unless explicitly re-adopted.
 """,
@@ -188,13 +153,13 @@ TODO
 """,
     "docs/DECISIONS.md": """# Decisions
 
-Record durable decisions with stable IDs such as `D-001`.
+Record durable decisions with stable IDs such as `D-001`. Include the decisive constraint, relevant alternatives, evidence and reasons to revisit when material.
 
 No decisions recorded yet.
 """,
     "docs/ROADMAP.md": """# Roadmap
 
-This file contains approved future direction, not unapproved suggestions.
+Keep approved direction and completion criteria here. Link to detailed plans or evidence when needed. Suggestions remain proposals.
 
 ## Near term
 - TODO
