@@ -1,0 +1,3 @@
+interface:
+  display_name: "Multi-Agent Lifecycle"
+  short_description: "Maintain project memory and verify handoffs across agents"
